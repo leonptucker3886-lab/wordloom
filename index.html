@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Wordloom — a calm word scramble</title>
+  <meta name="description" content="Wordloom is an ad-free word scramble game. Unravel jumbled letters, discover what each word means, and keep a gentle streak going. No sign-up, no timers unless you want them." />
+  <meta name="theme-color" content="#060814" />
+  <meta property="og:title" content="Wordloom — a calm word scramble" />
+  <meta property="og:description" content="Unravel the letters. Weave the word. An ad-free word puzzle with meaning built in." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060814'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237debd6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23b7a4ff'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="relative min-h-screen">
+  <!-- Stage -->
+  <div class="aurora" aria-hidden="true">
+    <div class="aurora__blob aurora__blob--mint"></div>
+    <div class="aurora__blob aurora__blob--violet"></div>
+    <div class="aurora__blob aurora__blob--rose"></div>
+    <div class="aurora__stars"></div>
+    <div class="aurora__veil"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="liveRegion" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+    <button id="brandBtn" class="group flex items-center gap-3" aria-label="Wordloom home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span class="wordmark text-[1.28rem] sm:text-[1.45rem]">Wordloom</span>
+    </button>
+    <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Settings">
+      <button id="statsBtn" class="btn btn-ghost btn-icon" aria-label="Your statistics" title="Your statistics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 19V10M12 19V5M19 19v-6"/></svg>
+      </button>
+      <button id="soundBtn" class="btn btn-ghost btn-icon" aria-label="Toggle sound" aria-pressed="true" title="Toggle sound">
+        <svg class="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
+        <svg class="sound-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+      </button>
+      <button id="helpBtn" class="btn btn-ghost btn-icon" aria-label="How to play" title="How to play">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 1 1 3.6 2.4c-.7.4-1.1 1-1.1 1.8v.3"/><path d="M12 17.2h.01"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="relative z-10 pb-10">
+    <!-- Home -->
+    <section id="homeScreen" class="screen mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div class="grid items-center gap-10 py-6 sm:py-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+        <div class="reveal">
+          <p class="eyebrow flex items-center gap-2">
+            <span class="dot text-mint" style="color:#7debd6"></span>
+            A daily word ritual
+          </p>
+          <h1 class="wordmark mt-4 text-[2.7rem] leading-[0.95] sm:text-[3.7rem] lg:text-[4.3rem]">
+            Unravel the<br />
+            letters. <span class="gradient-text italic">Weave</span><br />
+            the word.
+          </h1>
+          <p class="muted mt-5 max-w-md text-[0.98rem] leading-relaxed sm:text-lg">
+            A word scramble with a quiet mind. Drag the tiles, learn what the word
+            actually means, and build a streak — no ads, no pop-ups, no rush unless
+            you ask for one.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <button id="playBtn" class="btn btn-primary px-7 py-4 text-[1rem]">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+              Start weaving
+            </button>
+            <button id="dailyBtn" class="btn btn-ghost px-6 py-4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+              Daily puzzle
+            </button>
+          </div>
+
+          <p class="faint mt-4 text-[0.78rem]">
+            No account. No tracking. Your progress lives in this browser.
+          </p>
+
+          <div class="mt-8" role="group" aria-label="Choose a mode">
+            <div class="flex flex-wrap gap-2.5">
+              <button class="mode" data-mode="zen" aria-pressed="true">
+                <span class="mode__name">Zen</span>
+                <span class="mode__desc">Endless. Take all the time you need.</span>
+                <span class="mode__time">No clock</span>
+              </button>
+              <button class="mode" data-mode="sprint" aria-pressed="false">
+                <span class="mode__name">Sprint</span>
+                <span class="mode__desc">90 seconds, extra time for each solve.</span>
+                <span class="mode__time">Score attack</span>
+              </button>
+              <button class="mode" data-mode="daily" aria-pressed="false">
+                <span class="mode__name">Daily</span>
+                <span class="mode__desc">Five words, same for everyone today.</span>
+                <span class="mode__time">5 words</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating preview -->
+        <div class="reveal reveal-3 lg:pl-4">
+          <div class="glass relative mx-auto max-w-md p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <span class="chip chip--mint"><span class="dot"></span>Cosmos</span>
+              <span class="faint text-[0.7rem] tracking-[0.18em] uppercase">6 letters</span>
+            </div>
+            <div class="hero-tiles mt-8" aria-hidden="true">
+              <div class="tile">A</div>
+              <div class="tile">U</div>
+              <div class="tile">R</div>
+              <div class="tile">O</div>
+              <div class="tile">R</div>
+              <div class="tile">A</div>
+            </div>
+            <p class="mt-7 text-center font-display text-[1.05rem] italic text-cream/80">
+              “Curtains of light above the poles.”
+            </p>
+            <div class="hairline my-5"></div>
+            <div class="flex items-center justify-between text-[0.72rem]">
+              <span class="faint">Drag, tap, or type</span>
+              <span class="chip chip--violet" style="padding:.25rem .6rem">+25 clean bonus</span>
+            </div>
+            <div class="absolute -top-3 -right-3 rotate-6 rounded-full border border-white/15 bg-[#0d1330] px-3 py-1.5 text-[0.68rem] font-semibold text-mint shadow-xl">
+              no ads, ever
+            </div>
+          </div>
+
+          <div class="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2.5">
+            <div class="glass-soft px-3 py-3 text-center">
+              <div class="stat-value" id="homeSolved">0</div>
+              <div class="stat-label">Solved</div>
+            </div>
+            <div class="glass-soft px-3 py-3 text-center">
+              <div class="stat-value" id="homeStreak">0</div>
+              <div class="stat-label">Best combo</div>
+            </div>
+            <div class="glass-soft px-3 py-3 text-center">
+              <div class="stat-value" id="homeSprint">0</div>
+              <div class="stat-label">Sprint best</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value strip -->
+      <div class="reveal reveal-4 mt-8 grid gap-2.5 sm:grid-cols-3">
+        <div class="glass-soft flex items-start gap-3 p-4">
+          <span class="mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-xl bg-mint/10 text-mint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5"/></svg>
+          </span>
+          <div>
+            <p class="text-[0.85rem] font-semibold">Every word teaches you something</p>
+            <p class="faint mt-0.5 text-[0.76rem] leading-relaxed">Solve it and get the meaning, not just a score.</p>
+          </div>
+        </div>
+        <div class="glass-soft flex items-start gap-3 p-4">
+          <span class="mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-xl bg-violet/10 text-violet" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17l5-5 4 3 7-8"/><path d="M20 7h-4M20 7v4"/></svg>
+          </span>
+          <div>
+            <p class="text-[0.85rem] font-semibold">Difficulty that keeps climbing</p>
+            <p class="faint mt-0.5 text-[0.76rem] leading-relaxed">Words grow as your streak does, so it never plateaus.</p>
+          </div>
+        </div>
+        <div class="glass-soft flex items-start gap-3 p-4">
+          <span class="mt-0.5 grid h-8 w-8 flex-none place-items-center rounded-xl bg-rose/10 text-rose" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>
+          </span>
+          <div>
+            <p class="text-[0.85rem] font-semibold">Kind by design</p>
+            <p class="faint mt-0.5 text-[0.76rem] leading-relaxed">Free hints, no penalties, keyboard and screen-reader support.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-10 flex flex-col items-center gap-2 border-t border-white/5 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
+        <p class="faint text-[0.74rem]">Wordloom — built with vanilla JS &amp; Tailwind CSS.</p>
+        <p class="faint text-[0.74rem]">108 words · 6 worlds · 0 advertisements</p>
+      </footer>
+    </section>
+
+    <!-- Game -->
+    <section id="gameScreen" class="screen mx-auto hidden w-full max-w-3xl px-4 pb-12 sm:px-6">
+      <div class="mb-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="backBtn" class="btn btn-quiet btn-icon" aria-label="Back to home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span id="modeChip" class="chip chip--mint"><span class="dot"></span><span id="modeLabel">Zen</span></span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="timerWrap" class="timer hidden" aria-hidden="true">
+            <svg viewBox="0 0 46 46"><circle class="timer__track" cx="23" cy="23" r="19"/><circle id="timerFill" class="timer__fill" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg>
+            <span id="timerLabel" class="timer__label">90</span>
+          </div>
+          <div id="streakPill" class="streak-pill" data-streak="0" title="Current combo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-3.5 w-3.5"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <span id="streakValue">0</span><span class="faint">×<span id="multValue">1.0</span></span>
+          </div>
+          <div class="min-w-[3.4rem] text-right">
+            <div id="scoreValue" class="stat-value leading-none">0</div>
+            <div class="stat-label">score</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="board" class="glass relative overflow-hidden p-5 sm:p-8">
+        <div class="pointer-events-none absolute -top-24 left-1/2 h-52 w-52 -translate-x-1/2 rounded-full bg-mint/10 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative flex flex-wrap items-center justify-between gap-2">
+          <span id="catChip" class="chip">Nature</span>
+          <div class="flex items-center gap-2 text-[0.7rem] muted">
+            <span id="wordMeta">6 letters</span>
+            <span class="faint">·</span>
+            <span id="runMeta">Word 1</span>
+          </div>
+        </div>
+
+        <div class="relative mt-5">
+          <p class="eyebrow">The hint</p>
+          <p id="definition" class="def-text mt-1.5 text-[0.97rem] sm:text-[1.05rem]"></p>
+        </div>
+
+        <div class="relative mt-7">
+          <div id="answerRow" class="answer-row" role="group" aria-label="Your answer"></div>
+          <div id="answerStatus" class="mt-3 h-4 text-center text-[0.76rem] text-rose/90" aria-hidden="true"></div>
+        </div>
+
+        <div class="relative mt-1">
+          <div id="tray" class="tray" data-drop="bank" role="group" aria-label="Available letters"></div>
+        </div>
+
+        <div class="relative mt-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="hintBtn" class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.4.3.5.7.5 1.1h6c0-.4.1-.8.5-1.1A6 6 0 0 0 12 3z"/></svg>
+              Hint
+              <span id="hintDots" class="hint-dots" aria-hidden="true"><span class="is-on"></span><span class="is-on"></span><span class="is-on"></span></span>
+            </button>
+            <button id="shuffleBtn" class="btn btn-ghost btn-icon" aria-label="Shuffle the letters" title="Shuffle letters">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+            </button>
+          </div>
+          <button id="skipBtn" class="btn btn-quiet text-[0.82rem]" aria-label="Skip this word">Skip word</button>
+        </div>
+
+        <div id="sprintWrap" class="relative mt-5 hidden">
+          <div class="mb-1.5 flex items-center justify-between text-[0.66rem] uppercase tracking-[0.16em] faint">
+            <span>Time remaining</span><span id="sprintPct">100%</span>
+          </div>
+          <div class="bar"><div id="sprintBar" class="bar__fill" style="width:100%"></div></div>
+        </div>
+
+        <p class="relative mt-5 text-center text-[0.7rem] faint">
+          Tap tiles or type · <span class="kbd">/</span> hint · <span class="kbd">Space</span> shuffle · <span class="kbd">⌫</span> undo
+        </p>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="resultScreen" class="screen mx-auto hidden w-full max-w-2xl px-4 pb-12 sm:px-6">
+      <div class="glass p-6 text-center sm:p-10">
+        <p id="resultEyebrow" class="eyebrow">Run complete</p>
+        <h2 id="resultTitle" class="wordmark mt-2 text-[2rem] sm:text-[2.6rem]">Lovely weaving.</h2>
+        <p id="resultSub" class="muted mx-auto mt-2 max-w-sm text-[0.9rem]"></p>
+
+        <div class="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+          <div class="glass-soft px-3 py-4">
+            <div class="stat-value" id="resScore">0</div>
+            <div class="stat-label">Score</div>
+          </div>
+          <div class="glass-soft px-3 py-4">
+            <div class="stat-value" id="resWords">0</div>
+            <div class="stat-label">Words</div>
+          </div>
+          <div class="glass-soft px-3 py-4">
+            <div class="stat-value" id="resStreak">0</div>
+            <div class="stat-label">Best combo</div>
+          </div>
+          <div class="glass-soft px-3 py-4">
+            <div class="stat-value" id="resClean">0</div>
+            <div class="stat-label">No-hint solves</div>
+          </div>
+        </div>
+
+        <div id="shareWrap" class="mt-5 hidden">
+          <div id="shareGrid" class="mb-3 text-[1.35rem] tracking-[0.2em]" aria-hidden="true"></div>
+          <button id="shareBtn" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            Copy my result
+          </button>
+          <p id="shareNote" class="faint mt-2 h-4 text-[0.72rem]"></p>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+          <button id="againBtn" class="btn btn-primary px-6">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+            Play again
+          </button>
+          <button id="homeBtn" class="btn btn-ghost px-6">Back home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Solve overlay -->
+  <div id="solveOverlay" class="overlay" hidden>
+    <div class="overlay__card text-center" role="dialog" aria-modal="true" aria-labelledby="solvedWord">
+      <div class="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-full bg-mint/15 text-mint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+      </div>
+      <p class="eyebrow">Word woven</p>
+      <h2 id="solvedWord" class="solved-word mt-1"></h2>
+      <p id="solvedCat" class="chip mt-3"></p>
+      <p id="solvedDef" class="def-text mx-auto mt-4 max-w-xs text-[0.9rem]"></p>
+      <div class="hairline my-5"></div>
+      <div class="flex items-end justify-center gap-6">
+        <div>
+          <div id="solvedPoints" class="points-pop">+0</div>
+          <div class="stat-label">points</div>
+        </div>
+        <div>
+          <div id="solvedMult" class="font-display text-[1.3rem] text-cream/80">×1.0</div>
+          <div class="stat-label">combo</div>
+        </div>
+        <div>
+          <div id="solvedTime" class="font-display text-[1.3rem] text-cream/80">0.0s</div>
+          <div class="stat-label">your time</div>
+        </div>
+      </div>
+      <p id="solvedBonus" class="mt-3 text-[0.76rem] text-mint/90"></p>
+      <button id="nextBtn" class="btn btn-primary mt-6 w-full py-3.5">Next word
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="faint mt-3 text-[0.7rem]">Press <span class="kbd">Enter</span> to continue</p>
+    </div>
+  </div>
+
+  <!-- Help overlay -->
+  <div id="helpOverlay" class="overlay" hidden>
+    <div class="overlay__card" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow">How it works</p>
+          <h2 id="helpTitle" class="wordmark mt-1 text-[1.7rem]">Weaving, explained.</h2>
+        </div>
+        <button class="btn btn-ghost btn-icon close-overlay" aria-label="Close help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <ol class="mt-5 space-y-3.5 text-[0.88rem]">
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">1</span><span><b class="font-semibold">Read the hint.</b> It's a real definition, so you're learning the word before you even solve it.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">2</span><span><b class="font-semibold">Place the letters.</b> Drag a tile onto a slot, tap a tile to send it to the next slot, or just type on a keyboard. Tap a placed tile to send it back.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Wordloom verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">4</span><span><b class="font-semibold">Hints are free.</b> Three per word. A hinted letter locks in place and glows mint, so you always make progress.</span></li>
+      </ol>
+      <div class="hairline my-5"></div>
+      <p class="eyebrow">Keyboard</p>
+      <div class="mt-2 grid grid-cols-2 gap-2 text-[0.78rem] muted">
+        <div class="flex items-center gap-2"><span class="kbd">A–Z</span> place a letter</div>
+        <div class="flex items-center gap-2"><span class="kbd">⌫</span> undo</div>
+        <div class="flex items-center gap-2"><span class="kbd">/</span> hint</div>
+        <div class="flex items-center gap-2"><span class="kbd">Space</span> shuffle</div>
+        <div class="flex items-center gap-2"><span class="kbd">Enter</span> next word</div>
+        <div class="flex items-center gap-2"><span class="kbd">Esc</span> close dialogs</div>
+      </div>
+      <div class="hairline my-5"></div>
+      <p class="faint text-[0.76rem] leading-relaxed">
+        Built from what players actually asked for: zero ads, words you haven't seen a
+        hundred times, difficulty that climbs, and no punishment for thinking.
+      </p>
+    </div>
+  </div>
+
+  <!-- Stats overlay -->
+  <div id="statsOverlay" class="overlay" hidden>
+    <div class="overlay__card" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <p class="eyebrow">Your loom</p>
+          <h2 id="statsTitle" class="wordmark mt-1 text-[1.7rem]">Quiet progress.</h2>
+        </div>
+        <button class="btn btn-ghost btn-icon close-overlay" aria-label="Close statistics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mt-6 grid grid-cols-2 gap-2.5">
+        <div class="glass-soft p-4"><div class="stat-value" id="stSolved">0</div><div class="stat-label">Words solved</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stBestCombo">0</div><div class="stat-label">Best combo</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stBestSprint">0</div><div class="stat-label">Sprint best</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stHints">0</div><div class="stat-label">Hints used</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stClean">0</div><div class="stat-label">No-hint solves</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stDaily">0</div><div class="stat-label">Dailies done</div></div>
+      </div>
+      <p class="faint mt-4 text-[0.72rem] leading-relaxed">Saved only in this browser. Clearing site data resets it.</p>
+      <button id="resetBtn" class="btn btn-quiet mt-3 w-full text-[0.78rem] text-rose/80">Reset my progress</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
