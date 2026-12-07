@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Wordloom — a calm word scramble</title>
-  <meta name="description" content="Wordloom is an ad-free word scramble game. Unravel jumbled letters, discover what each word means, and keep a gentle streak going. No sign-up, no timers unless you want them." />
+  <title>Threadglow — a calm word scramble</title>
+  <meta name="description" content="Threadglow is an ad-free word scramble game. Unravel jumbled letters, discover what each word means, and keep a gentle streak going. No sign-up, no timers unless you want them." />
   <meta name="theme-color" content="#060814" />
-  <meta property="og:title" content="Wordloom — a calm word scramble" />
+  <meta property="og:title" content="Threadglow — a calm word scramble" />
   <meta property="og:description" content="Unravel the letters. Weave the word. An ad-free word puzzle with meaning built in." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060814'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237debd6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23b7a4ff'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3C/svg%3E" />
@@ -30,9 +30,9 @@
 
   <!-- Header -->
   <header class="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-    <button id="brandBtn" class="group flex items-center gap-3" aria-label="Wordloom home">
+    <button id="brandBtn" class="group flex items-center gap-3" aria-label="Threadglow home">
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-      <span class="wordmark text-[1.28rem] sm:text-[1.45rem]">Wordloom</span>
+      <span class="wordmark text-[1.28rem] sm:text-[1.45rem]">Threadglow</span>
     </button>
     <nav class="flex items-center gap-1.5 sm:gap-2" aria-label="Settings">
       <button id="statsBtn" class="btn btn-ghost btn-icon" aria-label="Your statistics" title="Your statistics">
@@ -132,7 +132,8 @@
             </div>
           </div>
 
-          <div class="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2.5">
+          <p class="mt-5 text-center text-[0.78rem]"><span class="chip chip--violet" id="rankChip">Threadling</span> <span class="faint" id="rankNote"></span></p>
+          <div class="mx-auto mt-3 grid max-w-md grid-cols-3 gap-2.5">
             <div class="glass-soft px-3 py-3 text-center">
               <div class="stat-value" id="homeSolved">0</div>
               <div class="stat-label">Solved</div>
@@ -180,9 +181,18 @@
         </div>
       </div>
 
+      <a href="https://leonlink.net/lobby/" class="glass-soft mt-8 flex items-center justify-between gap-4 p-5" style="text-decoration:none;border-color:rgba(183,164,255,.35);background:linear-gradient(120deg,rgba(125,235,214,.08),rgba(183,164,255,.12))">
+        <span>
+          <span class="eyebrow" style="color:#d3c6ff">Afterglow arcade</span>
+          <span class="mt-1 block font-display text-[1.15rem] text-cream">Done weaving? Come play in the Glow.</span>
+          <span class="faint mt-0.5 block text-[0.78rem]">Free Glow, no real money — slots, tables and more calm little games.</span>
+        </span>
+        <span class="btn btn-primary flex-none px-5 py-3 text-[0.85rem]">Enter lobby</span>
+      </a>
+
       <footer class="mt-10 flex flex-col items-center gap-2 border-t border-white/5 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p class="faint text-[0.74rem]">Wordloom — built with vanilla JS &amp; Tailwind CSS.</p>
-        <p class="faint text-[0.74rem]">108 words · 6 worlds · 0 advertisements</p>
+        <p class="faint text-[0.74rem]">Threadglow — built with vanilla JS &amp; Tailwind CSS.</p>
+        <p class="faint text-[0.74rem]"><span id="wordCount">108</span> words · 6 worlds · 0 advertisements</p>
       </footer>
     </section>
 
@@ -290,7 +300,7 @@
           </div>
         </div>
 
-        <div id="shareWrap" class="mt-5 hidden">
+        <div id="shareWrap" class="mt-5">
           <div id="shareGrid" class="mb-3 text-[1.35rem] tracking-[0.2em]" aria-hidden="true"></div>
           <button id="shareBtn" class="btn btn-ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
@@ -306,6 +316,7 @@
           </button>
           <button id="homeBtn" class="btn btn-ghost px-6">Back home</button>
         </div>
+        <p class="faint mt-6 text-[0.78rem]">Want a different kind of glow? <a href="https://leonlink.net/lobby/" style="color:#a9f3e5;text-decoration:underline">Visit the Afterglow lobby</a> — free Glow, no real money.</p>
       </div>
     </section>
   </main>
@@ -358,7 +369,7 @@
       <ol class="mt-5 space-y-3.5 text-[0.88rem]">
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">1</span><span><b class="font-semibold">Read the hint.</b> It's a real definition, so you're learning the word before you even solve it.</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">2</span><span><b class="font-semibold">Place the letters.</b> Drag a tile onto a slot, tap a tile to send it to the next slot, or just type on a keyboard. Tap a placed tile to send it back.</span></li>
-        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Wordloom verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Threadglow verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak.</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">4</span><span><b class="font-semibold">Hints are free.</b> Three per word. A hinted letter locks in place and glows mint, so you always make progress.</span></li>
       </ol>
       <div class="hairline my-5"></div>
