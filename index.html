@@ -9,6 +9,17 @@
   <meta property="og:title" content="Threadglow — a calm word scramble" />
   <meta property="og:description" content="Unravel the letters. Weave the word. An ad-free word puzzle with meaning built in." />
   <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://threadglow.vercel.app/" />
+  <meta property="og:url" content="https://threadglow.vercel.app/" />
+  <meta property="og:image" content="https://threadglow.vercel.app/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Glowing letter tiles woven with threads of light on a loom" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Threadglow — a calm word scramble" />
+  <meta name="twitter:description" content="Unravel the letters. Weave the word. An ad-free word puzzle with meaning built in." />
+  <meta name="twitter:image" content="https://threadglow.vercel.app/og.jpg" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Threadglow","url":"https://threadglow.vercel.app/","description":"An ad-free word scramble game. Unravel jumbled letters, discover what each word means, and keep a gentle streak going.","genre":["Word","Puzzle"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060814'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237debd6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23b7a4ff'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -71,11 +82,11 @@
           <div class="mt-7 flex flex-wrap items-center gap-3">
             <button id="playBtn" class="btn btn-primary px-7 py-4 text-[1rem]">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
-              Start weaving
+              <span id="playBtnLabel">Start weaving</span>
             </button>
             <button id="dailyBtn" class="btn btn-ghost px-6 py-4">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
-              Daily puzzle
+              <span id="dailyBtnLabel">Daily puzzle</span>
             </button>
           </div>
 
@@ -98,7 +109,7 @@
               </button>
               <button class="mode" data-mode="daily" aria-pressed="false">
                 <span class="mode__name">Daily</span>
-                <span class="mode__desc">Five words, same for everyone today.</span>
+                <span class="mode__desc">Five words, fresh every day.</span>
                 <span class="mode__time">5 words</span>
               </button>
             </div>
@@ -137,6 +148,7 @@
           <div class="mx-auto mt-4 max-w-md">
             <p class="eyebrow text-center">Aurora theme</p>
             <div id="themeRow" class="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Choose an aurora theme"></div>
+            <p id="themeHint" class="faint mt-1.5 text-center text-[0.7rem]"></p>
             <p class="eyebrow mt-4 text-center">Zen world</p>
             <div id="packRow" class="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Choose a word world for Zen mode"></div>
           </div>
@@ -199,7 +211,7 @@
 
       <footer class="mt-10 flex flex-col items-center gap-2 border-t border-white/5 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
         <p class="faint text-[0.74rem]">Threadglow — built with vanilla JS &amp; Tailwind CSS.</p>
-        <p class="faint text-[0.74rem]"><span id="wordCount">108</span> words · 6 worlds · 0 advertisements</p>
+        <p class="faint text-[0.74rem]"><span id="wordCount">138</span> words · 6 worlds · 0 advertisements</p>
       </footer>
     </section>
 
@@ -311,7 +323,7 @@
           <div id="shareGrid" class="mb-3 text-[1.35rem] tracking-[0.2em]" aria-hidden="true"></div>
           <button id="shareBtn" class="btn btn-ghost">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-            Copy my result
+            Share my result
           </button>
           <p id="shareNote" class="faint mt-2 h-4 text-[0.72rem]"></p>
         </div>
@@ -376,8 +388,8 @@
       <ol class="mt-5 space-y-3.5 text-[0.88rem]">
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">1</span><span><b class="font-semibold">Read the hint.</b> It's a real definition, so you're learning the word before you even solve it.</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">2</span><span><b class="font-semibold">Place the letters.</b> Drag a tile onto a slot, tap a tile to send it to the next slot, or just type on a keyboard. Tap a placed tile to send it back.</span></li>
-        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Threadglow verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak.</span></li>
-        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">4</span><span><b class="font-semibold">Hints are free.</b> Three per word. A hinted letter locks in place and glows mint, so you always make progress.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Threadglow verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak. Skipping a word does reset your combo.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">4</span><span><b class="font-semibold">Hints are free.</b> Three per word — two in Daily. A hinted letter locks in place and glows mint, so you always make progress.</span></li>
       </ol>
       <div class="hairline my-5"></div>
       <p class="eyebrow">Keyboard</p>
