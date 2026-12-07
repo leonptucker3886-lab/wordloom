@@ -47,3 +47,16 @@ html[data-theme="golden"] .aurora__blob--violet{background:radial-gradient(circl
 html[data-theme="golden"] .aurora__blob--rose{background:radial-gradient(circle,#fbbf24,#0000 68%)}
 html[data-theme="golden"] .gradient-text{background:linear-gradient(100deg,#fffbeb 12%,#fde68a 52%,#fca5a5 92%);-webkit-background-clip:text;background-clip:text}
 html[data-theme="golden"] .btn-primary{background:linear-gradient(135deg,#fef3c7,#fde68a 38%,#fca5a5)}
+
+/* PWA: daily nudge, install card, update banner */
+.daily-nudge{margin-top:.6rem;max-width:28rem;font-size:.84rem;line-height:1.45;color:#f6f1e6d9}
+.daily-nudge[data-kind="risk"]{color:#f5c77e;font-weight:600}
+.daily-nudge[data-kind="done"]{color:#a9f3e5}
+.install-card{margin-top:1rem;display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;max-width:28rem}
+.install-card[hidden]{display:none}
+.install-card__icon{width:44px;height:44px;border-radius:12px;flex:none}
+.install-card__text{flex:1 1 auto;min-width:0}
+.update-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:.7rem;width:max-content;max-width:calc(100vw - 1.5rem);padding:.7rem .7rem .7rem 1.05rem;border-radius:999px;border:1px solid #7debd655;background:#0d1330f2;color:#f6f1e6;font-size:.86rem;box-shadow:0 20px 44px -16px #000c;backdrop-filter:blur(10px)}
+.update-banner[hidden]{display:none}
+@media (max-width:480px){.update-banner{border-radius:22px;flex-wrap:wrap;justify-content:center;text-align:center;padding:.8rem 1rem}.install-card{flex-wrap:wrap}}
+#installBtn[hidden]{display:none}

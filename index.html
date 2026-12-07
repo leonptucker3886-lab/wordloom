@@ -6,6 +6,13 @@
   <title>Threadglow — a calm word scramble</title>
   <meta name="description" content="Threadglow is an ad-free word scramble game. Unravel jumbled letters, discover what each word means, and keep a gentle streak going. No sign-up, no timers unless you want them." />
   <meta name="theme-color" content="#060814" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Threadglow" />
   <meta property="og:title" content="Threadglow — a calm word scramble" />
   <meta property="og:description" content="Unravel the letters. Weave the word. An ad-free word puzzle with meaning built in." />
   <meta property="og:type" content="website" />
@@ -91,9 +98,22 @@
           </div>
 
           <p class="mt-4 text-[0.82rem]"><span id="dailyStreakNote" class="chip chip--gold" hidden></span></p>
+          <p id="dailyNudge" class="daily-nudge" role="status" hidden></p>
           <p class="faint mt-2 text-[0.78rem]">
             No account. No tracking. Your progress lives in this browser.
           </p>
+
+          <div id="installCard" class="glass-soft install-card" hidden>
+            <img src="/icon-192.png" alt="" width="44" height="44" class="install-card__icon" />
+            <div class="install-card__text">
+              <p id="installTitle" class="text-[0.88rem] font-semibold">Keep Threadglow on your home screen</p>
+              <p id="installBody" class="faint mt-0.5 text-[0.78rem] leading-relaxed">One tap in, works offline, no app store.</p>
+            </div>
+            <button id="installBtn" class="btn btn-primary flex-none px-4 py-2.5 text-[0.82rem]">Install</button>
+            <button id="installDismiss" class="btn btn-quiet btn-icon flex-none" aria-label="Not now, hide install suggestion">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
 
           <div class="mt-8" role="group" aria-label="Choose a mode">
             <div class="flex flex-wrap gap-2.5">
@@ -211,7 +231,7 @@
 
       <footer class="mt-10 flex flex-col items-center gap-2 border-t border-white/5 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
         <p class="faint text-[0.74rem]">Threadglow — built with vanilla JS &amp; Tailwind CSS.</p>
-        <p class="faint text-[0.74rem]"><span id="wordCount">138</span> words · 6 worlds · 0 advertisements</p>
+        <p class="faint text-[0.74rem]"><span id="wordCount">222</span> words · 6 worlds · 0 advertisements</p>
       </footer>
     </section>
 
@@ -436,9 +456,18 @@
     </div>
   </div>
 
+  <div id="updateBanner" class="update-banner" role="alert" hidden>
+    <span>New version of Threadglow is ready.</span>
+    <button id="updateBtn" class="btn btn-primary px-4 py-2 text-[0.82rem]">Tap to update</button>
+    <button id="updateDismiss" class="btn btn-quiet btn-icon flex-none" aria-label="Dismiss update notice for now">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="words.js"></script>
   <script src="app.js"></script>
+  <script src="pwa.js"></script>
 </body>
 </html>
