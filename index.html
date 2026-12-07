@@ -79,7 +79,8 @@
             </button>
           </div>
 
-          <p class="faint mt-4 text-[0.78rem]">
+          <p class="mt-4 text-[0.82rem]"><span id="dailyStreakNote" class="chip chip--gold" hidden></span></p>
+          <p class="faint mt-2 text-[0.78rem]">
             No account. No tracking. Your progress lives in this browser.
           </p>
 
@@ -133,7 +134,13 @@
           </div>
 
           <p class="mt-5 text-center text-[0.78rem]"><span class="chip chip--violet" id="rankChip">Threadling</span> <span class="faint" id="rankNote"></span></p>
-          <div class="mx-auto mt-3 grid max-w-md grid-cols-3 gap-2.5">
+          <div class="mx-auto mt-4 max-w-md">
+            <p class="eyebrow text-center">Aurora theme</p>
+            <div id="themeRow" class="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Choose an aurora theme"></div>
+            <p class="eyebrow mt-4 text-center">Zen world</p>
+            <div id="packRow" class="mt-2 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Choose a word world for Zen mode"></div>
+          </div>
+          <div class="mx-auto mt-4 grid max-w-md grid-cols-3 gap-2.5">
             <div class="glass-soft px-3 py-3 text-center">
               <div class="stat-value" id="homeSolved">0</div>
               <div class="stat-label">Solved</div>
@@ -409,6 +416,8 @@
         <div class="glass-soft p-4"><div class="stat-value" id="stHints">0</div><div class="stat-label">Hints used</div></div>
         <div class="glass-soft p-4"><div class="stat-value" id="stClean">0</div><div class="stat-label">No-hint solves</div></div>
         <div class="glass-soft p-4"><div class="stat-value" id="stDaily">0</div><div class="stat-label">Dailies done</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stDailyStreak">0</div><div class="stat-label">Daily streak</div></div>
+        <div class="glass-soft p-4"><div class="stat-value" id="stBestDailyStreak">0</div><div class="stat-label">Best daily streak</div></div>
       </div>
       <p class="faint mt-4 text-[0.72rem] leading-relaxed">Saved only in this browser. Clearing site data resets it.</p>
       <button id="resetBtn" class="btn btn-quiet mt-3 w-full text-[0.78rem] text-rose/80">Reset my progress</button>
