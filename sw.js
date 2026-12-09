@@ -11,7 +11,7 @@
      Nobody gets silently swapped mid-game. */
 "use strict";
 
-var VERSION = "threadglow-v2-20261207";
+var VERSION = "threadglow-v3-20261209";
 var SHELL = [
   "/",
   "/index.html",
