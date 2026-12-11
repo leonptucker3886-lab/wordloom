@@ -30,10 +30,18 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060814'/%3E%3Crect x='14' y='14' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3Crect x='34' y='14' width='16' height='16' rx='4' fill='%237debd6'/%3E%3Crect x='14' y='34' width='16' height='16' rx='4' fill='%23b7a4ff'/%3E%3Crect x='34' y='34' width='16' height='16' rx='4' fill='%23f6f1e6'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="relative min-h-screen">
+  <div id="llIntro" role="button" aria-label="Skip intro" tabindex="0">
+    <div class="ll-intro__inner">
+      <p class="ll-intro__presents">LEONLINK presents</p>
+      <p class="ll-intro__title">Threadglow</p>
+      <p class="ll-intro__sub">Unravel the letters. Weave the word.</p>
+      <p class="ll-intro__tap">Tap to start</p>
+    </div>
+  </div>
   <!-- Stage -->
   <div class="aurora" aria-hidden="true">
     <div class="aurora__blob aurora__blob--mint"></div>
@@ -81,7 +89,7 @@
             the word.
           </h1>
           <p class="muted mt-5 max-w-md text-[0.98rem] leading-relaxed sm:text-lg">
-            A word scramble with a quiet mind. Drag the tiles, learn what the word
+            A word scramble with a quiet mind. Tap the tiles, learn what the word
             actually means, and build a streak — no ads, no pop-ups, no rush unless
             you ask for one.
           </p>
@@ -156,7 +164,7 @@
             </p>
             <div class="hairline my-5"></div>
             <div class="flex items-center justify-between text-[0.72rem]">
-              <span class="faint">Drag, tap, or type</span>
+              <span class="faint">Tap or type</span>
               <span class="chip chip--violet" style="padding:.25rem .6rem">+25 clean bonus</span>
             </div>
             <div class="absolute -top-3 -right-3 rotate-6 rounded-full border border-white/15 bg-[#0d1330] px-3 py-1.5 text-[0.68rem] font-semibold text-mint shadow-xl">
@@ -230,8 +238,8 @@
       </a>
 
       <footer class="mt-10 flex flex-col items-center gap-2 border-t border-white/5 pt-6 text-center sm:flex-row sm:justify-between sm:text-left">
-        <p class="faint text-[0.74rem]">Threadglow — built with vanilla JS &amp; Tailwind CSS.</p>
-        <p class="faint text-[0.74rem]"><span id="wordCount">222</span> words · 6 worlds · 0 advertisements</p>
+        <p class="faint text-[0.74rem]">Threadglow v4 · LeonLink — one guy, one dog, one bot.</p>
+        <p class="faint text-[0.74rem]"><span id="wordCount">222</span> words · 6 worlds · +5 Glow a word when signed in</p>
       </footer>
     </section>
 
@@ -407,7 +415,7 @@
       </div>
       <ol class="mt-5 space-y-3.5 text-[0.88rem]">
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">1</span><span><b class="font-semibold">Read the hint.</b> It's a real definition, so you're learning the word before you even solve it.</span></li>
-        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">2</span><span><b class="font-semibold">Place the letters.</b> Drag a tile onto a slot, tap a tile to send it to the next slot, or just type on a keyboard. Tap a placed tile to send it back.</span></li>
+        <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">2</span><span><b class="font-semibold">Place the letters.</b> Tap a tile to send it to the next slot, or just type on a keyboard. Tap a placed tile to send it back.</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">3</span><span><b class="font-semibold">It checks itself.</b> Fill the row and Threadglow verifies instantly. A wrong guess only shakes — there is no penalty and no broken streak. Skipping a word does reset your combo.</span></li>
         <li class="flex gap-3"><span class="grid h-6 w-6 flex-none place-items-center rounded-lg bg-mint/15 font-semibold text-mint">4</span><span><b class="font-semibold">Hints are free.</b> Three per word — two in Daily. A hinted letter locks in place and glows mint, so you always make progress.</span></li>
       </ol>

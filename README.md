@@ -1,4 +1,6 @@
 # Threadglow
+
+v4 (2026-12-11): LeonLink overhaul — night square / parchment / one gold accent, Cinzel+Georgia headings, 5s "LEONLINK presents" intro (tap to skip), game controls fire on pointerdown with bigger targets. Playgama package is built separately (Bridge SDK, no Glow/external links) and is not this deploy.
 Threadglow — a calm, ad-free word scramble built with vanilla JS and Tailwind CSS. Part of the LeonLink / Afterglow arcade: https://leonlink.net/lobby/
 
 Modes: Zen (endless, optional word-world packs), Sprint (90 seconds, +6s per solve, banks to 99s), Daily (five seeded words, easy to hard, streaks). 222 words across six worlds (Nature, Cosmos, Kitchen, Music, Tech, Myth). Unlockable aurora themes and ranks by lifetime solves. Progress is saved in localStorage under the original `wordloom.v1` key so existing players keep their stats.
